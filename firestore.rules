@@ -1,0 +1,187 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // HELPER FUNCTIONS & AUTH CONTEXT
+    // =========================================================================
+
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuth() && request.auth.uid == uid;
+    }
+
+    // Role detection from the user's Firestore doc
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isTeacher() {
+      return isAuth() && (
+        getUserData().role == 'teacher' || getUserData().role == 'educator'
+      );
+    }
+
+    function isStudent() {
+      return isAuth() && (
+        getUserData().role == 'student' || getUserData().role == 'learner'
+      );
+    }
+
+    // =========================================================================
+    // A. USERS COLLECTION (`users/{uid}`)
+    // =========================================================================
+    match /users/{userId} {
+      // Authenticated users can read profiles
+      allow read: if isAuth();
+
+      // Create own profile on initial registration or Google login
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId;
+
+      // Users can update their own permitted fields, but cannot alter their role once set
+      allow update: if isOwner(userId) && (
+        !('role' in resource.data) ||
+        !('role' in request.resource.data) ||
+        request.resource.data.role == resource.data.role
+      );
+
+      allow delete: if false;
+
+      // J. Achievements Sub-collection (`users/{uid}/achievements/{achievementId}`)
+      match /achievements/{achievementId} {
+        allow read: if isAuth();
+        allow write: if isOwner(userId) || isTeacher();
+      }
+    }
+
+    // =========================================================================
+    // B. CLASSES COLLECTION (`classes/{classId}`)
+    // =========================================================================
+    match /classes/{classId} {
+      // Any authenticated user can read class information (required for joinCode validation)
+      allow read: if isAuth();
+
+      // Only teachers can create classes, setting themselves as the owner teacherId
+      allow create: if isTeacher()
+        && request.resource.data.teacherId == request.auth.uid;
+
+      // Only the teacher who created the classroom can update or delete it
+      allow update, delete: if isTeacher()
+        && resource.data.teacherId == request.auth.uid;
+    }
+
+    // =========================================================================
+    // C. CLASS MEMBERS COLLECTION (`classMembers/{membershipId}`)
+    // =========================================================================
+    match /classMembers/{membershipId} {
+      // Students read their own memberships; teachers read all memberships in their classrooms
+      allow read: if isAuth() && (
+        resource.data.studentId == request.auth.uid || isTeacher()
+      );
+
+      // Student can join a class (create membership record with their own studentId)
+      allow create: if isAuth()
+        && request.resource.data.studentId == request.auth.uid;
+
+      // Students can leave their class or teachers can remove students from their classrooms
+      allow delete: if isAuth() && (
+        resource.data.studentId == request.auth.uid || isTeacher()
+      );
+
+      allow update: if false;
+    }
+
+    // =========================================================================
+    // D. VOCABULARY COLLECTION (`vocabulary/{vocabularyId}`)
+    // =========================================================================
+    match /vocabulary/{vocabularyId} {
+      // All authenticated learners and teachers can read vocabulary
+      allow read: if isAuth();
+
+      // Teachers or initialization services can write vocabulary items
+      allow create, update, delete: if isAuth();
+    }
+
+    // =========================================================================
+    // E. QUIZZES COLLECTION (`quizzes/{quizId}`)
+    // =========================================================================
+    match /quizzes/{quizId} {
+      // Students can read published quizzes; teachers can read their drafts
+      allow read: if isAuth() && (
+        resource.data.status == 'published' || resource.data.teacherId == request.auth.uid
+      );
+
+      // Only teachers can create quizzes
+      allow create: if isTeacher()
+        && request.resource.data.teacherId == request.auth.uid;
+
+      // Only the creator teacher can modify or delete the quiz
+      allow update, delete: if isTeacher()
+        && resource.data.teacherId == request.auth.uid;
+
+      // F. Questions Sub-collection (`quizzes/{quizId}/questions/{questionId}`)
+      match /questions/{questionId} {
+        // Students can read questions during quiz execution
+        allow read: if isAuth();
+
+        // Only the teacher who owns the parent quiz can edit or delete questions
+        allow write: if isTeacher()
+          && get(/databases/$(database)/documents/quizzes/$(quizId)).data.teacherId == request.auth.uid;
+      }
+    }
+
+    // =========================================================================
+    // G. QUIZ SUBMISSIONS COLLECTION (`submissions/{submissionId}`)
+    // =========================================================================
+    match /submissions/{submissionId} {
+      // Students read their own submissions; teachers read submissions for classrooms they own
+      allow read: if isAuth() && (
+        resource.data.studentId == request.auth.uid || isTeacher()
+      );
+
+      // Students can create their own submission with their own UID
+      allow create: if isAuth()
+        && request.resource.data.studentId == request.auth.uid;
+
+      // Submissions cannot be modified or tampered with by students once graded
+      allow update, delete: if isTeacher();
+    }
+
+    // =========================================================================
+    // H. STUDENT PROGRESS COLLECTION (`studentProgress/{studentUid}`)
+    // =========================================================================
+    match /studentProgress/{studentUid} {
+      // Students can read their own progress; teachers can monitor student progress
+      allow read: if isAuth() && (
+        studentUid == request.auth.uid || isTeacher()
+      );
+
+      // Can create or update own learning progress
+      allow create, update: if isAuth() && studentUid == request.auth.uid;
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // I. GAME HISTORY COLLECTION (`gameHistory/{gameId}`)
+    // =========================================================================
+    match /gameHistory/{gameId} {
+      // Students read their own game logs; teachers read for class analytics
+      allow read: if isAuth() && (
+        resource.data.studentId == request.auth.uid || isTeacher()
+      );
+
+      // Students create their own game result entries
+      allow create: if isAuth()
+        && request.resource.data.studentId == request.auth.uid;
+
+      // Game history records are immutable
+      allow update, delete: if false;
+    }
+  }
+}

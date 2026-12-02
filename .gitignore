@@ -1,0 +1,25 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+*.local
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Firebase cache
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Local AI / Tooling Scratch & Skill Packs
+.agents/
+.taste-skill/
+agent skill & tool/
+
+# Logs & OS files
+logs/
+*.log
+.DS_Store
+Thumbs.db

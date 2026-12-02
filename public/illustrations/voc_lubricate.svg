@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_lubricate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_lubricate" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_lubricate)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#EAB308" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_lubricate)">
+    
+      <ellipse cx="200" cy="245" rx="70" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Classic Oil Can -->
+      <path d="M140,215 L225,215 L220,160 C220,135 145,135 145,160 Z" fill="#EF4444" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Long Spout -->
+      <path d="M180,138 L255,95" fill="none" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+      <path d="M255,95 L270,90" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+      <!-- Golden Oil Drops Falling -->
+      <path d="M280,105 C275,115 285,125 285,125 C285,125 295,115 290,105 C288,100 282,100 280,105 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5"/>
+      <path d="M282,140 C278,148 286,155 286,155 C286,155 294,148 290,140 Z" fill="#FBBF24" stroke="#1E293B" stroke-width="2"/>
+      <!-- Thumb Pump Trigger -->
+      <path d="M145,150 Q120,165 142,190" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+    
+  </g>
+</svg>

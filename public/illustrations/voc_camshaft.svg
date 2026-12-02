@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_camshaft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_camshaft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_camshaft)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#10B981" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_camshaft)">
+    
+      <ellipse cx="200" cy="245" rx="75" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Shaft Line -->
+      <rect x="100" y="145" width="200" height="20" rx="5" fill="#64748B" stroke="#1E293B" stroke-width="4"/>
+      <!-- Cam Lobes (Teardrop shape) -->
+      <path d="M135,155 C125,120 150,110 155,145 C155,165 135,165 135,155 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="3.5"/>
+      <path d="M185,145 C175,175 200,185 205,155 C205,135 185,135 185,145 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="3.5"/>
+      <path d="M235,155 C225,120 250,110 255,145 C255,165 235,165 235,155 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="3.5"/>
+      <!-- Timing Sprocket Gear at Front -->
+      <circle cx="102" cy="155" r="26" fill="#CBD5E1" stroke="#1E293B" stroke-width="4"/>
+      <circle cx="102" cy="155" r="10" fill="#64748B" stroke="#1E293B" stroke-width="3"/>
+    
+  </g>
+</svg>

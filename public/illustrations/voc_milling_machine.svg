@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_milling_machine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_milling_machine" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_milling_machine)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#2563EB" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_milling_machine)">
+    
+      <ellipse cx="200" cy="245" rx="75" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Machine Column Base -->
+      <rect x="155" y="90" width="90" height="145" rx="8" fill="#3B82F6" stroke="#1E293B" stroke-width="4"/>
+      <!-- Work Table -->
+      <rect x="110" y="180" width="180" height="22" rx="4" fill="#E2E8F0" stroke="#1E293B" stroke-width="4"/>
+      <!-- Vertical Spindle -->
+      <rect x="190" y="115" width="20" height="40" rx="3" fill="#CBD5E1" stroke="#1E293B" stroke-width="3.5"/>
+      <!-- Milling Cutter Tool -->
+      <polygon points="193,155 207,155 200,172" fill="#F59E0B" stroke="#1E293B" stroke-width="3"/>
+      <!-- Handwheels -->
+      <circle cx="120" cy="191" r="10" fill="#64748B" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="280" cy="191" r="10" fill="#64748B" stroke="#1E293B" stroke-width="3"/>
+    
+  </g>
+</svg>

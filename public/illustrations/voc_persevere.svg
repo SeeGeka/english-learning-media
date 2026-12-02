@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_persevere" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_persevere" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_persevere)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#2563EB" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_persevere)">
+    
+      <ellipse cx="200" cy="245" rx="70" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Mountain Peak / Incline -->
+      <polygon points="110,230 200,100 290,230" fill="#94A3B8" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="200,100 180,130 200,135 215,125" fill="#FFFFFF"/>
+      <!-- Flag Planted on Peak -->
+      <line x1="200" y1="100" x2="200" y2="60" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="200,60 235,72 200,84" fill="#EF4444" stroke="#1E293B" stroke-width="3"/>
+      <!-- Climber Footprints -->
+      <circle cx="160" cy="180" r="4" fill="#3B82F6"/>
+      <circle cx="175" cy="150" r="4" fill="#3B82F6"/>
+      <circle cx="190" cy="120" r="4" fill="#3B82F6"/>
+    
+  </g>
+</svg>

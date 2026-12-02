@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_welding_machine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_welding_machine" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_welding_machine)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#D97706" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_welding_machine)">
+    
+      <ellipse cx="200" cy="245" rx="75" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Inverter Box -->
+      <rect x="125" y="105" width="115" height="125" rx="14" fill="#F59E0B" stroke="#1E293B" stroke-width="4"/>
+      <!-- Carry Handle -->
+      <path d="M150,105 L150,85 L215,85 L215,105" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+      <!-- Control Panel Display & Knobs -->
+      <rect x="140" y="125" width="45" height="28" rx="4" fill="#1E293B"/>
+      <text x="148" y="145" font-family="monospace" font-size="14" font-weight="bold" fill="#22C55E">120A</text>
+      <circle cx="210" cy="138" r="10" fill="#E2E8F0" stroke="#1E293B" stroke-width="3"/>
+      <!-- Torch Gun with Bright Arc Spark -->
+      <path d="M240,195 Q270,205 285,170" fill="none" stroke="#1E293B" stroke-width="5"/>
+      <polygon points="280,165 295,160 290,175" fill="#EF4444" stroke="#1E293B" stroke-width="2.5"/>
+      <!-- Arc Flare -->
+      <circle cx="295" cy="158" r="8" fill="#FDE047"/>
+      <path d="M295,145 L295,140 M305,150 L313,145 M305,165 L315,170 M285,150 L275,145" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+    
+  </g>
+</svg>

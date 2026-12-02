@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_brake_caliper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEE2E2"/>
+      <stop offset="100%" stop-color="#FCA5A5"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_brake_caliper" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_brake_caliper)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#DC2626" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_brake_caliper)">
+    
+      <ellipse cx="200" cy="245" rx="70" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Disc Segment behind Caliper -->
+      <path d="M120,200 A80,80 0 0,1 280,200" fill="none" stroke="#94A3B8" stroke-width="12" stroke-linecap="round"/>
+      <!-- Caliper Body C-Shape -->
+      <path d="M150,110 L240,110 C255,110 260,130 260,175 C260,205 245,215 220,215 L180,215 C155,215 145,200 145,175 Z" fill="#DC2626" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Twin Pistons in Gold -->
+      <circle cx="180" cy="155" r="14" fill="#FCD34D" stroke="#1E293B" stroke-width="3"/>
+      <circle cx="220" cy="155" r="14" fill="#FCD34D" stroke="#1E293B" stroke-width="3"/>
+      <!-- Bleeder Screw -->
+      <rect x="235" y="90" width="10" height="22" rx="3" fill="#E2E8F0" stroke="#1E293B" stroke-width="3"/>
+    
+  </g>
+</svg>

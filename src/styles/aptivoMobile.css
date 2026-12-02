@@ -1,0 +1,440 @@
+/* ==========================================================================
+   DAKI PLAYFUL MOBILE APP THEME (Inspired by Aptivo Flow + Cute Black Cat)
+   ========================================================================== */
+
+:root {
+  --aptivo-bg: #FDFBF7;
+  --aptivo-coral: #FF6854;
+  --aptivo-coral-dark: #E8503C;
+  --aptivo-coral-light: #FFEBE7;
+  --aptivo-purple: #8B85FF;
+  --aptivo-teal: #4ECDC4;
+  --aptivo-blue: #4D96FF;
+  --aptivo-pink: #FF6584;
+  --aptivo-yellow: #FFD166;
+  --aptivo-green: #6BCB77;
+  --aptivo-dark: #1E1E24;
+  --aptivo-card-radius: 28px;
+  --aptivo-border: rgba(0, 0, 0, 0.06);
+}
+
+/* Toggle Pill at Top-Right of Screen */
+.aptivo-switcher-pill {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--aptivo-dark);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  z-index: 99999;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.aptivo-switcher-pill:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: var(--aptivo-coral);
+  box-shadow: 0 14px 35px rgba(255, 104, 84, 0.4);
+}
+
+/* ==========================================================================
+   MOBILE SIMULATOR CONTAINER (iOS iPhone 16 Pro Frame or Clean Mobile View)
+   ========================================================================== */
+.aptivo-mobile-viewport {
+  width: 100%;
+  min-height: 100vh;
+  background: #F3EFEA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  box-sizing: border-box;
+}
+
+.aptivo-phone-frame {
+  width: 100%;
+  max-width: 420px;
+  height: 880px;
+  background: var(--aptivo-bg);
+  border-radius: 48px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15), 0 0 0 12px #1E1E24, 0 0 0 14px rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dynamic Island & Status Bar */
+.aptivo-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--aptivo-dark);
+  z-index: 10;
+}
+
+.aptivo-dynamic-island {
+  width: 105px;
+  height: 28px;
+  background: #000;
+  border-radius: 999px;
+  margin: 0 auto;
+}
+
+/* Screen Host Container */
+.aptivo-screen-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hide scrollbar in mobile simulator */
+.aptivo-screen-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   BLACK CAT MASCOT (DAKI PETAL CAT WITH GOOGLY EYES)
+   ========================================================================== */
+.black-cat-mascot-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+.black-cat-shape {
+  width: 130px;
+  height: 130px;
+  background: #18181D;
+  border-radius: 40px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.black-cat-shape:hover {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+/* Cat Ears */
+.black-cat-shape::before,
+.black-cat-shape::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-bottom: 26px solid #18181D;
+}
+
+.black-cat-shape::before {
+  left: 12px;
+  transform: rotate(-16deg);
+}
+
+.black-cat-shape::after {
+  right: 12px;
+  transform: rotate(16deg);
+}
+
+/* Inner Pink Ears */
+.cat-ear-inner-left,
+.cat-ear-inner-right {
+  position: absolute;
+  top: -8px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 16px solid #FF8FA3;
+  z-index: 2;
+}
+
+.cat-ear-inner-left {
+  left: 20px;
+  transform: rotate(-16deg);
+}
+
+.cat-ear-inner-right {
+  right: 20px;
+  transform: rotate(16deg);
+}
+
+/* Big Expressive Googly Eyes */
+.cat-eyes-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 3;
+}
+
+.googly-eye {
+  width: 32px;
+  height: 38px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.googly-pupil {
+  width: 16px;
+  height: 18px;
+  background: #111116;
+  border-radius: 50%;
+  position: absolute;
+  transition: transform 0.1s ease-out;
+}
+
+.googly-pupil::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  background: #FFFFFF;
+  border-radius: 50%;
+}
+
+/* Cute Pink Cat Nose & Smile */
+.cat-snout {
+  position: absolute;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+
+.cat-nose {
+  width: 10px;
+  height: 7px;
+  background: #FF8FA3;
+  border-radius: 50% 50% 60% 60%;
+}
+
+.cat-mouth {
+  width: 16px;
+  height: 8px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 0 0 12px 12px;
+  margin-top: 2px;
+}
+
+/* Whiskers */
+.cat-whisker {
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+}
+
+.whisker-l1 { left: -14px; top: 62px; transform: rotate(-8deg); }
+.whisker-l2 { left: -14px; top: 72px; transform: rotate(8deg); }
+.whisker-r1 { right: -14px; top: 62px; transform: rotate(8deg); }
+.whisker-r2 { right: -14px; top: 72px; transform: rotate(-8deg); }
+
+/* Playful Bento Cards with Floating Googly Eyes */
+.bento-card-eye-decor {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  background: #1E1E24;
+  padding: 4px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.bento-card-eye-decor .mini-eye {
+  width: 14px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-card-eye-decor .mini-eye::before {
+  content: '';
+  width: 7px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   APTIVO MOBILE BOTTOM NAVIGATION DOCK
+   ========================================================================== */
+.aptivo-bottom-nav {
+  height: 76px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--aptivo-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 12px;
+  box-shadow: 0 -10px 25px rgba(0,0,0,0.03);
+}
+
+.aptivo-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #A0A0A8;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+
+.aptivo-nav-item.active {
+  color: var(--aptivo-coral);
+  background: var(--aptivo-coral-light);
+}
+
+.aptivo-nav-item svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+}
+
+/* ==========================================================================
+   SCREENS (Splash, Home, Explore, Courses, Profile)
+   ========================================================================== */
+.aptivo-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+}
+
+.aptivo-screen.hidden {
+  display: none !important;
+}
+
+/* Home Bento Grid */
+.aptivo-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.aptivo-bento-item {
+  border-radius: 24px;
+  padding: 18px;
+  color: #FFFFFF;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.aptivo-bento-item:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.bento-purple { background: linear-gradient(135deg, #8B85FF, #7168FF); }
+.bento-teal   { background: linear-gradient(135deg, #4ECDC4, #36B9AF); }
+.bento-blue   { background: linear-gradient(135deg, #4D96FF, #2B7FFF); }
+.bento-pink   { background: linear-gradient(135deg, #FF6584, #FA466A); }
+.bento-yellow { background: linear-gradient(135deg, #FFD166, #FFBA24); color: #333 !important; }
+.bento-coral  { background: linear-gradient(135deg, #FF6854, #E8503C); }
+
+/* Progress Pill / Circular Progress */
+.aptivo-progress-banner {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--aptivo-border);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.03);
+  margin-bottom: 12px;
+}
+
+.aptivo-progress-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: conic-gradient(var(--aptivo-coral) 65%, #F0EDE8 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: var(--aptivo-dark);
+}
+
+.aptivo-progress-circle::after {
+  content: '';
+  width: 40px;
+  height: 40px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.aptivo-progress-circle span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Streak Banner */
+.aptivo-streak-card {
+  background: linear-gradient(135deg, #FF6854, #FF8372);
+  border-radius: 24px;
+  padding: 18px 20px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  box-shadow: 0 12px 28px rgba(255, 104, 84, 0.28);
+}

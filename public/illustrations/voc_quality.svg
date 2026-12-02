@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_quality" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_quality" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_quality)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#B45309" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_quality)">
+    
+      <ellipse cx="200" cy="245" rx="70" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Hanging Ribbon Rosette -->
+      <path d="M185,175 L165,225 L185,215 L200,225 L185,175" fill="#EF4444" stroke="#1E293B" stroke-width="3"/>
+      <path d="M215,175 L235,225 L215,215 L200,225 L215,175" fill="#DC2626" stroke="#1E293B" stroke-width="3"/>
+      <!-- Gold Medal Rosette Seal -->
+      <circle cx="200" cy="135" r="48" fill="#FBBF24" stroke="#1E293B" stroke-width="4"/>
+      <circle cx="200" cy="135" r="38" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5"/>
+      <!-- Sparkling Star in Center -->
+      <polygon points="200,105 208,125 230,125 212,138 219,158 200,145 181,158 188,138 170,125 192,125" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_crankshaft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F3E8FF"/>
+      <stop offset="100%" stop-color="#E9D5FF"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_crankshaft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_crankshaft)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#8B5CF6" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_crankshaft)">
+    
+      <!-- Shadow -->
+      <ellipse cx="200" cy="245" rx="80" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Main Shaft Bar -->
+      <rect x="110" y="145" width="180" height="22" rx="6" fill="#64748B" stroke="#1E293B" stroke-width="4"/>
+      <!-- Crank Web Counterweights -->
+      <path d="M140,110 C140,110 160,110 160,175 C160,195 135,195 135,175 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="4"/>
+      <path d="M235,95 C235,95 260,95 260,165 C260,185 235,185 235,165 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="4"/>
+      <!-- Crankpin Offsets -->
+      <rect x="150" y="105" width="30" height="18" rx="5" fill="#CBD5E1" stroke="#1E293B" stroke-width="3.5"/>
+      <rect x="215" y="90" width="30" height="18" rx="5" fill="#CBD5E1" stroke="#1E293B" stroke-width="3.5"/>
+      <!-- Rotation Motion Arrows -->
+      <path d="M200,65 A30,30 0 1,1 175,76" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="170,76 182,78 178,66" fill="#8B5CF6"/>
+    
+  </g>
+</svg>

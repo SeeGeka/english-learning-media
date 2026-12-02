@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daki English Learning - Technical Vocabulary Mastery</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/login.css" />
+  <link rel="stylesheet" href="/src/styles/dashboard.css" />
+</head>
+<body class="studio-body">
+  <!-- PixiJS Interactive Canvas Background Mount -->
+  <div id="pixi-canvas-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: -1; overflow: hidden;"></div>
+  <div class="studio-ambient-light"></div>
+
+  <!-- =========================================================================
+       VIEW 1: STUDIO LOGIN PAGE (Clean Studio Minimalism, Mascot Cat)
+       ========================================================================= -->
+  <div class="studio-viewport" id="view-login">
+    <!-- Top Telemetry Bar -->
+    <header class="studio-header">
+      <div class="header-left">
+        <div class="brand-id">
+          <span class="brand-name">DAKI Studio</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="latency-badge">
+          <span class="latency-dot"></span>
+          <span class="latency-status">Online</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="studio-stage">
+      <!-- Left Column: Focal Mascot Centerpiece (Duolingo Style) -->
+      <section class="stage-right">
+        <div class="mascot-stage-container" id="mascot-stage">
+          <div class="mascot-art-wrapper" id="mascot-art-wrap">
+            <img 
+              src="/assets/cat_mascot.png" 
+              alt="Daki Mascot Cat" 
+              class="mascot-photo" 
+              id="mascot-cat-img"
+              draggable="false"
+            />
+
+            <!-- Mascot Speech Bubble -->
+            <div class="mascot-speech-bubble hidden" id="mascot-speech">
+              <div class="speech-header">
+                <span class="speech-badge">DAKI SAYS</span>
+                <button type="button" class="speech-close" id="btn-close-speech">&times;</button>
+              </div>
+              <p class="speech-text" id="mascot-speech-text">
+                "Small words build big progress! Click me to learn a new inspiring word!"
+              </p>
+              <div class="speech-tail"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Editorial & Interactive Login -->
+      <section class="stage-left">
+        <h1 class="hero-headline">
+          <span class="line line-1">Small words,</span>
+          <span class="line line-2" style="color: var(--duo-orange);">big progress.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Master vocational English vocabulary through interactive daily quests, gamified active recall, and micro-challenges.
+        </p>
+
+        <!-- Auth Card: Login & Register -->
+        <div class="auth-card-wrapper" id="auth-card-container">
+          <div class="auth-card" id="login-form-view">
+
+            <!-- Role Toggle Pills (Pilih Peran: Siswa atau Guru) -->
+            <div class="role-switcher">
+              <button type="button" class="role-btn active" id="role-learner-btn" data-role="learner">
+                <span>Pembelajar</span>
+              </button>
+              <button type="button" class="role-btn" id="role-educator-btn" data-role="educator">
+                <span>Pengajar</span>
+              </button>
+            </div>
+
+            <!-- Google Sign-In -->
+            <div class="google-auth-section">
+              <button type="button" class="btn-google-auth" id="btn-google-auth">
+                <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                </svg>
+                <span id="google-btn-text">Lanjutkan dengan Google</span>
+              </button>
+            </div>
+
+            <!-- Divider -->
+            <div class="auth-divider">
+              <span class="divider-text">atau gunakan email</span>
+            </div>
+
+            <!-- Auth Form (Login & Register) -->
+            <form id="auth-form" class="auth-form" autocomplete="off">
+
+              <!-- Full Name — only shown in Register mode -->
+              <div class="form-group hidden" id="field-fullname">
+                <label for="input-fullname">Nama lengkap</label>
+                <div class="input-wrap">
+                  <input type="text" id="input-fullname" placeholder="Masukkan nama lengkap Anda" autocomplete="name" />
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label for="input-email" id="label-email">Email</label>
+                <div class="input-wrap">
+                  <input
+                    type="email"
+                    id="input-email"
+                    required
+                    placeholder="nama@email.com"
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="input-password">Password</label>
+                  <button type="button" class="forgot-link" id="btn-forgot-password">Lupa password?</button>
+                </div>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="input-password"
+                    required
+                    placeholder="Minimal 6 karakter"
+                    autocomplete="current-password"
+                    minlength="6"
+                  />
+                  <button type="button" class="btn-eye-toggle" id="btn-toggle-pwd" title="Lihat password">
+                    <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="form-actions">
+                <button type="submit" class="btn-primary-action" id="btn-submit-auth">
+                  <span id="btn-auth-text">Masuk ke Platform</span>
+                  <span class="btn-arrow" id="btn-auth-spinner" style="display:none">⏳</span>
+                  <span class="btn-arrow" id="btn-auth-arrow">→</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Toggle Login ↔ Register -->
+            <div class="auth-toggle-mode">
+              <span id="toggle-prompt">Belum punya akun?</span>
+              <button type="button" id="btn-toggle-auth-mode" class="toggle-link">Daftar Sekarang</button>
+            </div>
+
+            <!-- Instant Demo/Guest Access for Quick Testing -->
+            <div style="margin-top: 1.25rem; text-align: center;">
+              <button type="button" id="btn-quick-demo-student" class="duo-active-course-pill" style="width: 100%; justify-content: center; cursor: pointer; background: var(--md-sys-color-surface-container-high); border: 1.5px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-primary); font-weight: 800; padding: 0.75rem 1rem;">
+                🚀 Masuk Langsung (Mode Demo Siswa)
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Studio Telemetry & Footer -->
+    <footer class="studio-footer">
+      <div class="footer-left">
+        <div class="footer-meta-block">
+          <span>Interactive Learning</span>
+          <span>Daily Habit</span>
+          <span>Global Future</span>
+        </div>
+      </div>
+
+      <div class="footer-center">
+        <div class="curriculum-pill">
+          <span class="curr-dot"></span>
+          <span>Daki interactive vocabulary platform · General English learning</span>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <div class="scroll-telemetry">
+          <span class="scroll-text">Interactive</span>
+          <div class="scroll-tick-line"></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 1.5: COMPLETE REGISTRATION PAGE (Role & School Details Form)
+       ========================================================================= -->
+  <div class="studio-viewport hidden" id="view-complete-registration" style="align-items: center; justify-content: center; padding: 2rem 1rem;">
+    <div class="auth-card" style="max-width: 580px; width: 100%; margin: 0 auto; padding: 2.2rem; background: #ffffff; border: 1.5px solid var(--border-subtle); border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.08);">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--coral-accent); font-weight: 800; letter-spacing: 0.08em;">LANGKAH TERAKHIR</span>
+        <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin: 0.25rem 0 0.4rem;">Lengkapi Profil Akun</h2>
+        <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">Akun Google Anda terhubung! Pilih peran Anda (Siswa atau Guru) dan lengkapi data institusi Anda untuk memulai.</p>
+      </div>
+
+      <!-- Avatar Preview -->
+      <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; padding: 0.9rem; background: rgba(0,0,0,0.02); border-radius: 16px;">
+        <img id="reg-photo-preview" src="" alt="Google Avatar" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--text-primary);" />
+        <div>
+          <div id="reg-auth-email-display" style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary);">user@gmail.com</div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">Terverifikasi oleh Google Auth</div>
+        </div>
+      </div>
+
+      <form id="form-complete-profile">
+        <!-- Role Selection -->
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label style="font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; display: block; margin-bottom: 0.4rem;">PILIH PERAN AKUN</label>
+          <div class="role-switcher" style="grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+            <button type="button" class="role-btn active" id="reg-role-student" data-role="student">
+              <span class="role-icon">🌱</span>
+              <span>Siswa (Learner)</span>
+            </button>
+            <button type="button" class="role-btn" id="reg-role-teacher" data-role="teacher">
+              <span class="role-icon">🎓</span>
+              <span>Pengajar (Educator)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="reg-fullname">NAMA LENGKAP</label>
+          <div class="input-wrap">
+            <input type="text" id="reg-fullname" required placeholder="Nama lengkap Anda" />
+          </div>
+        </div>
+
+        <!-- Email (Read-only) -->
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="reg-email">ALAMAT EMAIL</label>
+          <div class="input-wrap">
+            <input type="email" id="reg-email" readonly style="background: #f7f7f7; color: var(--text-muted); cursor: not-allowed;" />
+          </div>
+        </div>
+
+        <!-- School Name -->
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="reg-school">NAMA SEKOLAH / INSTANSI</label>
+          <div class="input-wrap">
+            <input type="text" id="reg-school" required placeholder="Contoh: SMKN 1 Jakarta" />
+          </div>
+        </div>
+
+        <!-- Student ID / NIS (For Students) -->
+        <div class="form-group" id="reg-group-student-id" style="margin-bottom: 1rem;">
+          <label for="reg-student-id">NOMOR INDUK SISWA (NIS)</label>
+          <div class="input-wrap">
+            <input type="text" id="reg-student-id" placeholder="Contoh: 20261019" />
+          </div>
+        </div>
+
+        <!-- Teacher ID / NIP (For Teachers) -->
+        <div class="form-group hidden" id="reg-group-teacher-id" style="margin-bottom: 1rem;">
+          <label for="reg-teacher-id">NOMOR INDUK GURU (NIP / KODE PENGAJAR)</label>
+          <div class="input-wrap">
+            <input type="text" id="reg-teacher-id" placeholder="Contoh: 19850214 201001 1 008" />
+          </div>
+        </div>
+
+        <!-- Grade / Class (For Students) -->
+        <div class="form-group" id="reg-group-grade" style="margin-bottom: 1rem;">
+          <label for="reg-grade">KELAS / TINGKAT</label>
+          <div class="input-wrap">
+            <select id="reg-grade">
+              <option value="X (Kelas 10)" selected>X (Kelas 10)</option>
+              <option value="XI (Kelas 11)">XI (Kelas 11)</option>
+              <option value="XII (Kelas 12)">XII (Kelas 12)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Department / Major -->
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label for="reg-dept">JURUSAN / KONSENTRASI KEAHLIAN</label>
+          <div class="input-wrap">
+            <input type="text" id="reg-dept" required placeholder="Contoh: Teknik Sepeda Motor (TBSM) / Mesin" />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-primary-action" id="btn-submit-registration">
+          <span id="btn-reg-text">Simpan Profil &amp; Buka Dashboard</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: STUDENT MAIN PAGE (LEARNER DASHBOARD — DUOLINGO STYLE)
+       ========================================================================= -->
+  <div class="dashboard-viewport duo-layout hidden" id="view-student-main">
+    
+    <!-- Left Navigation Bar (Duolingo Vertical Sidebar) -->
+    <aside class="duo-sidebar">
+      <div class="duo-sidebar-brand">
+        <span class="duo-brand-icon">🦉</span>
+        <span class="duo-brand-name">DAKI</span>
+      </div>
+
+      <nav class="duo-nav-menu">
+        <button type="button" class="duo-nav-item active" data-stab="path">
+          <span class="duo-nav-icon">🗺️</span>
+          <span class="duo-nav-label">BELAJAR</span>
+        </button>
+        <button type="button" class="duo-nav-item" data-stab="flashcards">
+          <span class="duo-nav-icon">🃏</span>
+          <span class="duo-nav-label">FLASHCARDS</span>
+        </button>
+        <button type="button" class="duo-nav-item" data-stab="games" id="duo-nav-games">
+          <span class="duo-nav-icon">🎮</span>
+          <span class="duo-nav-label">MINI GAMES</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="duo-nav-quizzes" onclick="document.getElementById('card-launch-quiz-page').click()">
+          <span class="duo-nav-icon">📝</span>
+          <span class="duo-nav-label">KUIS KELAS</span>
+        </button>
+        <button type="button" class="duo-nav-item" data-stab="classrooms">
+          <span class="duo-nav-icon">🏛️</span>
+          <span class="duo-nav-label">KELAS SAYA</span>
+        </button>
+        <button type="button" class="duo-nav-item" data-stab="vault">
+          <span class="duo-nav-icon">📖</span>
+          <span class="duo-nav-label">KAMUS VAULT</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="duo-nav-student-dashboard">
+          <span class="duo-nav-icon">📊</span>
+          <span class="duo-nav-label">DASHBOARD SISWA</span>
+        </button>
+      </nav>
+
+      <div class="duo-sidebar-footer">
+        <button type="button" class="duo-nav-item btn-signout" id="btn-student-logout" style="width: 100%;">
+          <span class="duo-nav-icon">🚪</span>
+          <span class="duo-nav-label">KELUAR</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="duo-main-content">
+      
+      <!-- Top Sticky Telemetry Bar -->
+      <header class="duo-topbar">
+        <div class="duo-topbar-left">
+          <div class="duo-active-course-pill">
+            <span class="flag-icon">🔧</span>
+            <span>Teknik Otomotif &amp; TBSM</span>
+          </div>
+        </div>
+
+        <div class="duo-topbar-stats">
+          <div class="duo-stat-pill streak" id="duo-streak-pill" title="Klik untuk cek status Daily Streak" style="cursor: pointer;">
+            <span class="stat-emoji" id="duo-streak-icon" style="filter: grayscale(1); transition: all 0.3s ease;">🔥</span>
+            <span class="stat-number" id="s-val-streak">0</span>
+          </div>
+          <div class="duo-stat-pill gem" title="Skor XP">
+            <span class="stat-emoji">💎</span>
+            <span class="stat-number" id="s-val-xp">0</span>
+          </div>
+          <div class="duo-stat-pill hearts" title="Penguasaan Kosakata">
+            <span class="stat-emoji">📚</span>
+            <span class="stat-number" id="s-val-words">0</span>
+          </div>
+          <div class="user-profile-chip" style="margin-left: 0.5rem;">
+            <img id="s-user-avatar-img" src="" alt="Avatar" class="chip-avatar hidden" />
+            <div class="chip-avatar" id="s-user-avatar-txt">SJ</div>
+            <div class="chip-info">
+              <span class="chip-name" id="s-user-name">Sarah Jenkins</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Center Learning Column & Right Widgets -->
+      <div class="duo-grid-stage">
+        
+        <!-- Left/Center Primary Learning Flow -->
+        <div class="duo-flow-column">
+
+          <!-- Tab 0: Duolingo-style Learning Path -->
+          <div class="s-tab-pane" id="pane-path">
+            <div class="duo-path-wrapper">
+              <div class="duo-path-header" id="quest-path-header">
+                <div class="duo-unit-banner" id="quest-chapter-banner">
+                  <div class="unit-badge" id="quest-unit-badge">UNIT 1 · OTOMOTIF DASAR</div>
+                  <h2 class="unit-title" id="quest-chapter-title">Komponen Mesin &amp; Pengapian</h2>
+                  <p class="unit-desc" id="quest-chapter-desc">Kuasai 5 kosakata esensial mesin, busi, dan sistem pembakaran dengan aneka mode permainan.</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <button type="button" class="unit-guide-btn" id="btn-chapter-prev" title="Chapter Sebelumnya" style="padding: 0.5rem 0.8rem;">
+                    <span>◀</span>
+                  </button>
+                  <span id="quest-chapter-indicator" style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: #ffffff;">CH 1/5</span>
+                  <button type="button" class="unit-guide-btn" id="btn-chapter-next" title="Chapter Berikutnya" style="padding: 0.5rem 0.8rem;">
+                    <span>▶</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Winding Path Stepper -->
+              <div class="duo-stepping-path" id="duo-stepping-path-container">
+                <!-- Dynamically populated by Quest Progression Engine -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 1: Flashcards & Daily Quest -->
+          <div class="s-tab-pane hidden" id="pane-flashcards">
+            <div class="flashcard-stage">
+              <div class="flashcard-left">
+                <span class="quest-kicker">DAILY QUEST #04</span>
+                <h2 class="quest-title">Kuasai 8 Kosakata Inti Hari Ini</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                  Putar kartu untuk melihat terjemahan dan contoh kalimat. Dengarkan audio pelafalan asli dan tandai jika sudah menguasainya.
+                </p>
+                <div class="quest-progress-bar-wrap">
+                  <div class="progress-label-row">
+                    <span>Progress Quest Hari Ini</span>
+                    <span id="fc-progress-txt">0 dari 8 Kata</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="fc-progress-bar" style="width: 0%;"></div>
+                  </div>
+                </div>
+                <div class="flashcard-action-bar">
+                  <button type="button" class="btn-need-practice" id="btn-fc-prev">← Kosakata Sebelumnya</button>
+                  <button type="button" class="btn-mark-mastered" id="btn-fc-master">Tandai Dikuasai (+50 XP) →</button>
+                </div>
+              </div>
+
+              <!-- 3D Flip Card -->
+              <div class="flashcard-right">
+                <div class="card-flip-container" id="interactive-flashcard">
+                  <div class="card-flip-inner">
+                    <!-- Card Front -->
+                    <div class="card-face card-front">
+                      <div class="card-header-meta">
+                        <span class="badge-part-speech" id="fc-part">NOUN</span>
+                        <button type="button" class="btn-speak-audio" id="btn-speak-fc" title="Dengarkan Pelafalan">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                          </svg>
+                        </button>
+                      </div>
+                      <div class="card-center-word">
+                        <div class="word-english" id="fc-word">Resilience</div>
+                        <div class="word-phonetic" id="fc-phonetic">/rɪˈzɪl.jəns/</div>
+                      </div>
+                      <div class="card-hint-click">Klik kartu untuk membalik &amp; melihat arti ↺</div>
+                    </div>
+
+                    <!-- Card Back -->
+                    <div class="card-face card-back">
+                      <div class="card-header-meta">
+                        <span class="badge-part-speech" style="color: var(--coral-accent)">TERJEMAHAN</span>
+                        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted)">ACTIVE RECALL</span>
+                      </div>
+                      <div class="card-center-word">
+                        <div class="word-meaning-id" id="fc-meaning">Ketangguhan untuk bangkit dari kesulitan</div>
+                        <div class="word-example" id="fc-example">"Resilience is what turns small efforts into lasting mastery."</div>
+                      </div>
+                      <div class="card-hint-click">Klik untuk kembali ke depan ↺</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Student Classrooms & Join Class -->
+          <div class="s-tab-pane hidden" id="pane-classrooms">
+            <div class="student-classroom-hub">
+              <!-- Join Card -->
+              <div class="join-class-banner">
+                <div class="join-banner-left">
+                  <span class="hub-badge-dot" style="background: var(--coral-accent); box-shadow: 0 0 8px var(--coral-accent)"></span>
+                  <div>
+                    <h3>Gabung ke Kelas Guru</h3>
+                    <p>Masukkan 6 digit kode unik (Join Code) yang diberikan oleh guru untuk mengakses kuis kelas dan materi pembelajaran khusus.</p>
+                  </div>
+                </div>
+                <form id="form-student-join-class" class="join-code-form">
+                  <input 
+                    type="text" 
+                    id="input-join-class-code" 
+                    placeholder="CONTOH: TBSM10" 
+                    maxlength="8" 
+                    required 
+                    class="join-code-input"
+                  />
+                  <button type="submit" class="btn-theme-primary">
+                    <span>Gabung Kelas</span>
+                    <span>→</span>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Enrolled Classes Grid -->
+              <div class="enrolled-classes-section">
+                <h4 class="section-subheading">Kelas yang Anda Ikuti</h4>
+                <div class="enrolled-classes-grid" id="student-enrolled-classes-grid">
+                  <!-- Dynamically populated -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Vocabulary Vault -->
+          <div class="s-tab-pane hidden" id="pane-vault">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>KOSAKATA</th>
+                    <th>PELAFALAN</th>
+                    <th>KELAS KATA</th>
+                    <th>ARTI BAHASA INDONESIA</th>
+                    <th>KATEGORI</th>
+                    <th>TINGKAT</th>
+                    <th>AUDIO</th>
+                  </tr>
+                </thead>
+                <tbody id="student-vault-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab: Dedicated In-Layout Mini Games Arena -->
+          <div class="s-tab-pane hidden" id="pane-games">
+            <div id="mini-games-in-tab-container">
+              <!-- Dynamically populated by MiniGamesModule -->
+            </div>
+          </div>
+
+          <!-- Tab 4: Student Dedicated Stats & Performance Dashboard -->
+          <div class="s-tab-pane hidden" id="pane-student-dashboard">
+            <div class="student-stats-banner" style="margin-bottom: 1.5rem;">
+              <div class="s-stat-card">
+                <div class="stat-icon-wrap" id="detail-streak-icon" style="filter: grayscale(1);">🔥</div>
+                <div class="s-stat-info">
+                  <span class="s-stat-value" id="s-val-streak-detail">0 Hari</span>
+                  <span class="s-stat-title">Daily Streak</span>
+                </div>
+              </div>
+              <div class="s-stat-card">
+                <div class="stat-icon-wrap">⚡</div>
+                <div class="s-stat-info">
+                  <span class="s-stat-value" id="s-val-xp-detail">0 XP</span>
+                  <span class="s-stat-title">Total Skor Penguasaan</span>
+                </div>
+              </div>
+              <div class="s-stat-card">
+                <div class="stat-icon-wrap">📚</div>
+                <div class="s-stat-info">
+                  <span class="s-stat-value" id="s-val-words-detail">0 Kata</span>
+                  <span class="s-stat-title">Kosakata Dikuasai</span>
+                </div>
+              </div>
+              <div class="s-stat-card">
+                <div class="stat-icon-wrap">🏆</div>
+                <div class="s-stat-info">
+                  <span class="s-stat-value" id="s-val-level-detail">Level 1</span>
+                  <span class="s-stat-title">Novice Mechanic</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student Performance Detail Card -->
+            <div class="duo-widget-card" style="padding: 1.6rem;">
+              <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">Ringkasan Belajar Siswa</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">
+                Pantau perkembangan kosakata, kepatuhan harian, dan skor rata-rata kuis Anda di kelas.
+              </p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div style="background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 16px; padding: 1.2rem;">
+                  <span style="font-size: 0.8rem; font-weight: 700; color: #64748B;">Akurasi Kuis</span>
+                  <div style="font-size: 1.8rem; font-weight: 800; color: var(--duo-green); margin-top: 0.2rem;" id="dash-accuracy-val">0%</div>
+                  <span style="font-size: 0.75rem; color: #94A3B8;">Rata-rata kuis dikerjakan</span>
+                </div>
+                <div style="background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 16px; padding: 1.2rem;">
+                  <span style="font-size: 0.8rem; font-weight: 700; color: #64748B;">Konsistensi Sesi</span>
+                  <div style="font-size: 1.8rem; font-weight: 800; color: var(--duo-blue); margin-top: 0.2rem;" id="dash-consistency-val">0 / 10</div>
+                  <span style="font-size: 0.75rem; color: #94A3B8;">Aktivitas aktif minggu ini</span>
+                </div>
+              </div>
+
+              <!-- Reset All Progress Action -->
+              <div style="margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px dashed #E2E8F0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                <div>
+                  <div style="font-size: 0.85rem; font-weight: 800; color: #B91C1C;">Reset Semua Progress</div>
+                  <div style="font-size: 0.75rem; color: #64748B;">Kembalikan total XP, bab misi harian, streak, dan submission kuis ke 0.</div>
+                </div>
+                <button type="button" class="btn-theme-pill" id="btn-reset-user-progress" style="background: #FEF2F2; color: #DC2626; border: 1.5px solid #FCA5A5; font-weight: 800; font-size: 0.78rem; padding: 0.45rem 0.9rem;">
+                  🔄 Reset Progress Sekarang
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Widgets Column (Duolingo Quest & Leaderboard sidebar) -->
+        <aside class="duo-widgets-column">
+          
+          <!-- Mini Games Quick Card -->
+          <div class="duo-widget-card" id="card-launch-games-page" style="cursor: pointer;">
+            <div class="widget-header">
+              <span class="widget-title">MINI GAMES ARENA</span>
+              <span class="widget-action">MAIN ➔</span>
+            </div>
+            <div class="widget-body">
+              <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <div style="font-size: 2.2rem;">🎮</div>
+                <div>
+                  <h4 style="font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.2rem;">Vocabulary Lab</h4>
+                  <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;">4 mode permainan interaktif dengan visual 2D.</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="duo-btn-full blue" id="btn-goto-games-page">Mulai Bermain</button>
+          </div>
+
+          <!-- Assessment Hub Card -->
+          <div class="duo-widget-card" id="card-launch-quiz-page" style="cursor: pointer;">
+            <div class="widget-header">
+              <span class="widget-title">KUIS KOMPETENSI</span>
+              <span class="widget-action">UJI ➔</span>
+            </div>
+            <div class="widget-body">
+              <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <div style="font-size: 2.2rem;">📝</div>
+                <div>
+                  <h4 style="font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.2rem;">Evaluasi Guru</h4>
+                  <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;">Uji pemahaman kosakata dengan kuis terstandar.</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="duo-btn-full green" id="btn-goto-quiz-page">Buka Kuis</button>
+          </div>
+
+          <!-- Daily Quests Widget -->
+          <div class="duo-widget-card" id="widget-daily-challenges">
+            <div class="widget-header">
+              <span class="widget-title">TANTANGAN HARIAN</span>
+            </div>
+            <div class="widget-quest-list">
+              <div class="quest-row" id="challenge-row-xp">
+                <span class="quest-icon">⚡</span>
+                <div class="quest-info">
+                  <span class="quest-text" id="challenge-xp-text">Dapatkan 50 XP hari ini</span>
+                  <div class="quest-progress"><div class="quest-bar" id="challenge-xp-bar" style="width: 0%;"></div></div>
+                </div>
+                <span class="quest-reward" id="challenge-xp-reward">💎 +10</span>
+              </div>
+              <div class="quest-row" id="challenge-row-game">
+                <span class="quest-icon">🎯</span>
+                <div class="quest-info">
+                  <span class="quest-text" id="challenge-game-text">Selesaikan 1 game kosakata</span>
+                  <div class="quest-progress"><div class="quest-bar" id="challenge-game-bar" style="width: 0%;"></div></div>
+                </div>
+                <span class="quest-reward" id="challenge-game-reward">⏳</span>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       VIEW: DEDICATED MINI GAMES PAGE (DUOLINGO SIDEBAR LAYOUT)
+       ========================================================================= -->
+  <div class="dashboard-viewport duo-layout hidden" id="view-games-page">
+    <!-- Left Navigation Bar (Duolingo Vertical Sidebar) -->
+    <aside class="duo-sidebar">
+      <div class="duo-sidebar-brand">
+        <span class="duo-brand-icon">🦉</span>
+        <span class="duo-brand-name">DAKI</span>
+      </div>
+
+      <nav class="duo-nav-menu">
+        <button type="button" class="duo-nav-item" id="games-sidebar-nav-path">
+          <span class="duo-nav-icon">🗺️</span>
+          <span class="duo-nav-label">BELAJAR</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="games-sidebar-nav-fc">
+          <span class="duo-nav-icon">🃏</span>
+          <span class="duo-nav-label">FLASHCARDS</span>
+        </button>
+        <button type="button" class="duo-nav-item active" id="games-sidebar-nav-games">
+          <span class="duo-nav-icon">🎮</span>
+          <span class="duo-nav-label">MINI GAMES</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="games-sidebar-nav-quiz">
+          <span class="duo-nav-icon">📝</span>
+          <span class="duo-nav-label">KUIS KELAS</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="games-sidebar-nav-class">
+          <span class="duo-nav-icon">🏛️</span>
+          <span class="duo-nav-label">KELAS SAYA</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="games-sidebar-nav-vault">
+          <span class="duo-nav-icon">📖</span>
+          <span class="duo-nav-label">KAMUS VAULT</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="games-sidebar-nav-stats">
+          <span class="duo-nav-icon">📊</span>
+          <span class="duo-nav-label">DASHBOARD SISWA</span>
+        </button>
+      </nav>
+
+      <div class="duo-sidebar-footer">
+        <button type="button" class="duo-nav-item btn-signout" id="btn-games-logout" style="width: 100%;">
+          <span class="duo-nav-icon">🚪</span>
+          <span class="duo-nav-label">KELUAR</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="duo-main-content">
+      <!-- Top Sticky Telemetry Bar -->
+      <header class="duo-topbar">
+        <div class="duo-topbar-left">
+          <div class="duo-active-course-pill">
+            <span class="flag-icon">🎮</span>
+            <span>Arena Mini Games Interaktif</span>
+          </div>
+        </div>
+
+        <div class="duo-topbar-stats">
+          <div class="duo-stat-pill streak" title="Daily Streak">
+            <span class="stat-emoji" id="games-streak-icon" style="filter: grayscale(1);">🔥</span>
+            <span class="stat-number" id="games-top-streak">0</span>
+          </div>
+          <div class="duo-stat-pill gem" title="Skor XP">
+            <span class="stat-emoji">💎</span>
+            <span class="stat-number" id="games-top-xp">0</span>
+          </div>
+          <div class="duo-stat-pill hearts" title="Penguasaan Kosakata">
+            <span class="stat-emoji">📚</span>
+            <span class="stat-number" id="games-top-words">0</span>
+          </div>
+          <div class="user-profile-chip" style="margin-left: 0.5rem;" id="games-page-user-chip">
+            <img id="games-user-avatar-img" src="" alt="Avatar" class="chip-avatar hidden" />
+            <div class="chip-avatar" id="games-user-avatar-txt" style="background: var(--duo-orange)">🎮</div>
+            <div class="chip-info">
+              <span class="chip-name" id="games-user-name">Pengguna</span>
+              <span class="chip-role" id="games-user-role">Siswa</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div style="padding: 2rem 2.5rem; max-width: 1260px; margin: 0 auto; width: 100%;">
+        <div id="mini-games-root-container">
+          <!-- Dynamically populated by MiniGamesModule -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       VIEW: DEDICATED QUEST RUNNER (MISI HARIAN / CHAPTER RUNNER)
+       ========================================================================= -->
+  <div class="dashboard-viewport hidden" id="view-quest-runner">
+    <header class="dash-topbar duo-topbar">
+      <div class="duo-topbar-left">
+        <button type="button" class="duo-active-course-pill" id="btn-abort-quest" style="cursor: pointer;">
+          <span>← Keluar dari Misi</span>
+        </button>
+        <div class="duo-active-course-pill" style="font-weight: 800;">
+          <span style="color: var(--md-sys-color-primary);">DAKI</span>
+          <span>•</span>
+          <span id="qr-header-title">MISI HARIAN CHAPTER 1</span>
+        </div>
+      </div>
+      <div class="duo-topbar-stats">
+        <div class="duo-stat-pill streak">
+          <span class="stat-emoji" id="qr-streak-icon" style="filter: grayscale(1);">🔥</span>
+          <span class="stat-number" id="qr-streak-val">0 Hari</span>
+        </div>
+        <div class="duo-stat-pill gem">
+          <span class="stat-emoji">💎</span>
+          <span class="stat-number" id="qr-score-val">0 XP</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="dedicated-page-body" style="max-width: 860px; margin: 0 auto; padding: 2.25rem 1.5rem;">
+      <div class="quiz-player-card">
+        
+        <!-- Quest Telemetry Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <div class="unit-badge" id="qr-step-badge" style="background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); font-weight: 800; padding: 0.45rem 1rem; border-radius: var(--md-shape-full);">
+            SOAL 1 DARI 5
+          </div>
+          <div style="font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; color: var(--md-sys-color-on-surface-variant); letter-spacing: 0.05em;" id="qr-mode-indicator">
+            MODE: PASANGKAN KATA
+          </div>
+        </div>
+
+        <!-- Question Title & Prompt -->
+        <h3 id="qr-question-title" style="font-family: var(--font-display); font-size: 1.55rem; font-weight: 800; color: var(--md-sys-color-on-surface); margin-bottom: 0.5rem; letter-spacing: -0.02em;">
+          Pasangkan Istilah
+        </h3>
+        <p id="qr-question-prompt" style="font-size: 0.95rem; color: var(--md-sys-color-on-surface-variant); line-height: 1.6; margin-bottom: 1.75rem;">
+          Hubungkan istilah bahasa Inggris otomotif berikut dengan arti Indonesianya yang benar.
+        </p>
+
+        <!-- Dynamic Question Stage Arena -->
+        <div id="qr-dynamic-arena" style="min-height: 280px; margin-bottom: 2rem;">
+          <!-- Dynamically filled with Matching, Scramble, Quiz, or Picture ID -->
+        </div>
+
+        <!-- Question Result Banner -->
+        <div id="qr-feedback-banner" class="hidden" style="margin-bottom: 1.5rem; padding: 1.1rem 1.5rem; border-radius: var(--md-shape-md); font-weight: 700; font-size: 0.95rem;">
+        </div>
+
+        <!-- Progress Track & Action -->
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 1.75rem; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 200px;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; font-family: var(--font-mono); color: var(--md-sys-color-on-surface-variant); margin-bottom: 0.5rem; font-weight: 700;">
+              <span>PROGRESS CHAPTER</span>
+              <span id="qr-progress-percent" style="font-weight: 800; color: var(--md-sys-color-primary);">20%</span>
+            </div>
+            <div style="height: 10px; background: var(--md-sys-color-surface-container-high); border-radius: var(--md-shape-full); overflow: hidden;">
+              <div id="qr-progress-bar-fill" style="width: 20%; height: 100%; background: var(--md-sys-color-primary); border-radius: var(--md-shape-full); transition: width 0.3s ease;"></div>
+            </div>
+          </div>
+          <button type="button" class="duo-btn-full" id="btn-qr-action" style="background: var(--md-sys-color-primary); min-width: 180px; padding: 0.9rem 1.6rem; cursor: pointer; border-radius: var(--md-shape-full);">
+            <span id="btn-qr-action-text">Periksa Jawaban</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VIEW: DEDICATED QUIZZES PAGE (DUOLINGO SIDEBAR LAYOUT)
+       ========================================================================= -->
+  <div class="dashboard-viewport duo-layout hidden" id="view-quiz-page">
+    <!-- Left Navigation Bar (Duolingo Vertical Sidebar) -->
+    <aside class="duo-sidebar">
+      <div class="duo-sidebar-brand">
+        <span class="duo-brand-icon">🦉</span>
+        <span class="duo-brand-name">DAKI</span>
+      </div>
+
+      <nav class="duo-nav-menu">
+        <button type="button" class="duo-nav-item" id="quiz-sidebar-nav-path">
+          <span class="duo-nav-icon">🗺️</span>
+          <span class="duo-nav-label">BELAJAR</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="quiz-sidebar-nav-fc">
+          <span class="duo-nav-icon">🃏</span>
+          <span class="duo-nav-label">FLASHCARDS</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="quiz-sidebar-nav-games">
+          <span class="duo-nav-icon">🎮</span>
+          <span class="duo-nav-label">MINI GAMES</span>
+        </button>
+        <button type="button" class="duo-nav-item active" id="quiz-sidebar-nav-quiz">
+          <span class="duo-nav-icon">📝</span>
+          <span class="duo-nav-label">KUIS KELAS</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="quiz-sidebar-nav-class">
+          <span class="duo-nav-icon">🏛️</span>
+          <span class="duo-nav-label">KELAS SAYA</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="quiz-sidebar-nav-vault">
+          <span class="duo-nav-icon">📖</span>
+          <span class="duo-nav-label">KAMUS VAULT</span>
+        </button>
+        <button type="button" class="duo-nav-item" id="quiz-sidebar-nav-stats">
+          <span class="duo-nav-icon">📊</span>
+          <span class="duo-nav-label">DASHBOARD SISWA</span>
+        </button>
+      </nav>
+
+      <div class="duo-sidebar-footer">
+        <button type="button" class="duo-nav-item btn-signout" id="btn-quiz-logout" style="width: 100%;">
+          <span class="duo-nav-icon">🚪</span>
+          <span class="duo-nav-label">KELUAR</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="duo-main-content">
+      <!-- Top Sticky Telemetry Bar -->
+      <header class="duo-topbar">
+        <div class="duo-topbar-left">
+          <div class="duo-active-course-pill">
+            <span class="flag-icon">📝</span>
+            <span>Assessment &amp; Kuis Kompetensi</span>
+          </div>
+        </div>
+
+        <div class="duo-topbar-stats">
+          <div class="duo-stat-pill streak" title="Daily Streak">
+            <span class="stat-emoji" id="quiz-streak-icon" style="filter: grayscale(1);">🔥</span>
+            <span class="stat-number" id="quiz-top-streak">0</span>
+          </div>
+          <div class="duo-stat-pill gem" title="Skor XP">
+            <span class="stat-emoji">💎</span>
+            <span class="stat-number" id="quiz-top-xp">0</span>
+          </div>
+          <div class="duo-stat-pill hearts" title="Penguasaan Kosakata">
+            <span class="stat-emoji">📚</span>
+            <span class="stat-number" id="quiz-top-words">0</span>
+          </div>
+          <div class="user-profile-chip" style="margin-left: 0.5rem;" id="quiz-page-user-chip">
+            <img id="quiz-user-avatar-img" src="" alt="Avatar" class="chip-avatar hidden" />
+            <div class="chip-avatar" id="quiz-user-avatar-txt" style="background: var(--tbsm-accent)">📝</div>
+            <div class="chip-info">
+              <span class="chip-name" id="quiz-user-name">Pengguna</span>
+              <span class="chip-role" id="quiz-user-role">Siswa</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div style="padding: 2rem 2.5rem; max-width: 1260px; margin: 0 auto; width: 100%;">
+        <div class="quiz-page-hero">
+          <div class="quiz-hero-badge">
+            <span class="hub-badge-dot" style="background: var(--tbsm-accent); box-shadow: 0 0 8px var(--tbsm-accent)"></span>
+            <span>EVALUASI KOMPETENSI TEKNIS</span>
+          </div>
+          <h2>Kuis &amp; Uji Pemahaman Kosakata</h2>
+          <p>Pilih paket kuis yang telah dipersiapkan oleh guru untuk menguji akurasi pelafalan, definisi komponen, dan penggunaan kata teknis dalam kalimat bengkel.</p>
+        </div>
+
+        <div class="quizzes-list-grid" id="dedicated-quizzes-grid">
+          <!-- Dynamically populated from dataStore.getQuizzes() -->
+        </div>
+
+        <!-- Live Quiz Player Container (When taking quiz) -->
+        <div class="dedicated-quiz-player hidden" id="dedicated-quiz-player">
+          <div class="quiz-player-card">
+            <div class="quiz-player-top">
+              <button type="button" class="btn-theme-pill btn-nav-back" id="btn-abort-active-quiz">
+                <span>← Batalkan &amp; Kembali</span>
+              </button>
+              <div class="quiz-player-telemetry">
+                <span class="quiz-step-tag" id="tq-question-idx">SOAL 1 DARI 4</span>
+                <span class="quiz-timer-pill" id="tq-timer">05:00</span>
+              </div>
+            </div>
+
+            <div class="quiz-player-content">
+              <span class="quiz-parent-title" id="tq-title">Judul Kuis</span>
+              <div class="quiz-q-type-badge" id="tq-type-badge">PILIHAN GANDA</div>
+              <h3 class="quiz-question-heading" id="tq-question-text">Pertanyaan kuis akan muncul di sini...</h3>
+              
+              <div id="tq-dynamic-question-body">
+                <!-- Rendered depending on type: MC, TF, Matching, Fill, Picture -->
+              </div>
+
+              <div class="quiz-player-footer">
+                <div class="quiz-progress-bar-wrap">
+                  <div class="quiz-progress-fill" id="tq-progress-bar"></div>
+                </div>
+                <button type="button" class="btn-theme-primary" id="btn-tq-next">
+                  <span id="btn-tq-next-txt">Lanjut ke Soal Berikutnya</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Completion Result Screen -->
+        <div class="dedicated-quiz-completion hidden" id="dedicated-quiz-result">
+          <div class="quiz-player-card text-center" style="max-width: 680px; margin: 0 auto; text-align: center;">
+            <div style="font-size: 3.5rem; margin-bottom: 0.5rem;">🎉</div>
+            <span class="completion-badge">Ujian Selesai!</span>
+            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem;" id="qr-quiz-title">Hasil Evaluasi Kuis</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.75rem;">Jawaban Anda telah dinilai secara otomatis dan skor tersimpan ke riwayat kelas.</p>
+
+            <div class="completion-stats-grid">
+              <div class="comp-stat-box highlight">
+                <span class="comp-stat-label">NILAI AKHIR</span>
+                <span class="comp-stat-val" id="qr-score">100 / 100</span>
+                <span class="comp-stat-sub" id="qr-percentage">100% Akurasi</span>
+              </div>
+              <div class="comp-stat-box">
+                <span class="comp-stat-label">XP DIRAIH</span>
+                <span class="comp-stat-val coral" id="qr-xp">+100 XP</span>
+                <span class="comp-stat-sub">Tersinkron ke Profil</span>
+              </div>
+              <div class="comp-stat-box">
+                <span class="comp-stat-label">JAWABAN BENAR</span>
+                <span class="comp-stat-val" id="qr-correct">5 Soal</span>
+                <span class="comp-stat-sub" id="qr-total-q">dari 5 pertanyaan</span>
+              </div>
+            </div>
+
+            <div class="quiz-review-container hidden" id="qr-review-container" style="text-align: left; margin: 1.5rem 0; padding: 1.25rem; background: rgba(0,0,0,0.02); border-radius: var(--radius-input);">
+              <h4 style="font-size: 1rem; font-weight: 800; margin-bottom: 0.75rem;">Kunci Jawaban &amp; Pembahasan Soal</h4>
+              <div id="qr-review-list" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+              <button type="button" class="btn-theme-pill" id="btn-qr-back-hub">
+                <span>← Kembali ke Hub Kuis</span>
+              </button>
+              <button type="button" class="btn-theme-primary" id="btn-qr-toggle-review">
+                <span>Lihat Pembahasan Jawaban</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 3: TEACHER MAIN PAGE (EDUCATOR PORTAL — DUOLINGO STYLE)
+       ========================================================================= -->
+  <div class="dashboard-viewport duo-layout hidden" id="view-teacher-main">
+    <!-- Left Navigation Bar for Teacher -->
+    <aside class="duo-sidebar">
+      <div class="duo-sidebar-brand">
+        <span class="duo-brand-icon">🦉</span>
+        <span class="duo-brand-name">DAKI</span>
+      </div>
+
+      <nav class="duo-nav-menu">
+        <button type="button" class="duo-nav-item active" data-ttab="learn">
+          <span class="duo-nav-icon">🗺️</span>
+          <span class="duo-nav-label">BELAJAR</span>
+        </button>
+        <button type="button" class="duo-nav-item" data-ttab="classes">
+          <span class="duo-nav-icon">🏛️</span>
+          <span class="duo-nav-label">KELAS SAYA</span>
+        </button>
+        <button type="button" class="duo-nav-item" data-ttab="quizzes">
+          <span class="duo-nav-icon">📝</span>
+          <span class="duo-nav-label">CUSTOM QUIZ</span>
+        </button>
+        <button type="button" class="duo-nav-item" data-ttab="analytics">
+          <span class="duo-nav-icon">📊</span>
+          <span class="duo-nav-label">PANTAUAN SISWA</span>
+        </button>
+        <button type="button" class="duo-nav-item" data-ttab="vocab">
+          <span class="duo-nav-icon">📚</span>
+          <span class="duo-nav-label">BANK KOSAKATA</span>
+        </button>
+      </nav>
+
+      <div class="duo-sidebar-footer">
+        <button type="button" class="duo-nav-item btn-signout" id="btn-teacher-logout" style="width: 100%;">
+          <span class="duo-nav-icon">🚪</span>
+          <span class="duo-nav-label">KELUAR</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area for Teacher -->
+    <main class="duo-main-content">
+      <!-- Top Sticky Telemetry Bar -->
+      <header class="duo-topbar">
+        <div class="duo-topbar-left">
+          <div class="duo-active-course-pill">
+            <span class="flag-icon">🎓</span>
+            <span>Portal Pengajar &amp; Studio Guru</span>
+          </div>
+        </div>
+
+        <div class="duo-topbar-stats">
+          <div class="duo-stat-pill streak" title="Kelas Aktif">
+            <span class="stat-emoji">🏛️</span>
+            <span class="stat-number" id="t-top-classes">0 Kelas</span>
+          </div>
+          <div class="duo-stat-pill gem" title="Siswa Terdaftar">
+            <span class="stat-emoji">👥</span>
+            <span class="stat-number" id="t-top-students">0 Siswa</span>
+          </div>
+          <div class="duo-stat-pill hearts" title="Kuis Diterbitkan">
+            <span class="stat-emoji">📝</span>
+            <span class="stat-number" id="t-top-quizzes">0 Kuis</span>
+          </div>
+          <div class="user-profile-chip" style="margin-left: 0.5rem;">
+            <img id="t-user-avatar-img" src="" alt="Avatar" class="chip-avatar hidden" />
+            <div class="chip-avatar" id="t-user-avatar-txt" style="background: var(--success-green)">EC</div>
+            <div class="chip-info">
+              <span class="chip-name" id="t-user-name">Mr. Edward Clark</span>
+              <span class="chip-role" id="t-user-email">edward.clark@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Center Management Column & Right Educator Widgets -->
+      <div class="duo-grid-stage">
+        
+        <!-- Left/Center Primary Teacher Flow -->
+        <div class="duo-flow-column">
+
+          <!-- Metric Quick Overview -->
+          <section class="teacher-metrics-banner" style="margin-bottom: 1.5rem;">
+            <div class="t-metric-card">
+              <div class="t-metric-val" id="t-stat-classes">0</div>
+              <div class="t-metric-title">Total Kelas Aktif</div>
+            </div>
+            <div class="t-metric-card">
+              <div class="t-metric-val" id="t-stat-students">0</div>
+              <div class="t-metric-title">Siswa Terdaftar</div>
+            </div>
+            <div class="t-metric-card">
+              <div class="t-metric-val" id="t-stat-quizzes">0</div>
+              <div class="t-metric-title">Kuis Diterbitkan</div>
+            </div>
+            <div class="t-metric-card">
+              <div class="t-metric-val" style="color: var(--success-green)" id="t-stat-submissions">0</div>
+              <div class="t-metric-title">Total Pengumpulan</div>
+            </div>
+          </section>
+
+          <!-- Tab: Teacher Learning Path (Belajar) -->
+          <div class="t-tab-pane" id="tpane-learn">
+            <div class="duo-path-wrapper">
+              <div class="duo-path-header" id="quest-path-header-teacher">
+                <div class="duo-unit-banner" id="quest-chapter-banner-teacher">
+                  <div class="unit-badge" id="quest-unit-badge-teacher">UNIT 1 · OTOMOTIF DASAR</div>
+                  <h2 class="unit-title" id="quest-chapter-title-teacher">Komponen Mesin &amp; Pengapian</h2>
+                  <p class="unit-desc" id="quest-chapter-desc-teacher">Pratinjau dan mainkan 5 soal tantangan interaktif per chapter yang dihadapi siswa.</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <button type="button" class="unit-guide-btn" id="btn-chapter-prev-teacher" title="Chapter Sebelumnya" style="padding: 0.5rem 0.8rem;">
+                    <span>◀</span>
+                  </button>
+                  <span id="quest-chapter-indicator-teacher" style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: #ffffff;">CH 1/5</span>
+                  <button type="button" class="unit-guide-btn" id="btn-chapter-next-teacher" title="Chapter Berikutnya" style="padding: 0.5rem 0.8rem;">
+                    <span>▶</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Stepping Path for Teacher -->
+              <div class="duo-stepping-path" id="duo-stepping-path-container-teacher">
+                <!-- Dynamically populated by Quest Progression Engine -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 0: Class Management (New Core Feature) -->
+          <div class="t-tab-pane hidden" id="tpane-classes">
+            <div class="mgmt-action-bar">
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 700;">Daftar Kelas Binaan Saya</h3>
+                <p style="font-size: 0.78rem; color: var(--text-muted)">Kelola kelas, bagikan kode gabung unik (join code) kepada siswa, dan monitor keanggotaan kelas.</p>
+              </div>
+              <button type="button" class="btn-theme-primary" id="btn-open-create-class">
+                <span>+ Buat Kelas Baru</span>
+              </button>
+            </div>
+
+            <div class="classrooms-grid-container" id="teacher-classrooms-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Tab 1: Vocabulary Management -->
+          <div class="t-tab-pane hidden" id="tpane-vocab">
+            <div class="mgmt-action-bar">
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 700;">Daftar Kosakata Kurikulum</h3>
+                <p style="font-size: 0.78rem; color: var(--text-muted)">Kosakata yang Anda tambahkan di sini akan langsung muncul pada flashcard &amp; game siswa.</p>
+              </div>
+              <button type="button" class="btn-theme-primary" id="btn-open-add-vocab">
+                <span>+ Tambah Kosakata Baru</span>
+              </button>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>KOSAKATA</th>
+                    <th>PELAFALAN</th>
+                    <th>KELAS KATA</th>
+                    <th>ARTI</th>
+                    <th>TINGKAT</th>
+                    <th>CONTOH KALIMAT</th>
+                    <th>AKSI</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-vocab-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 2: Custom Quiz Studio & Builder -->
+          <div class="t-tab-pane hidden" id="tpane-quizzes">
+            <div class="mgmt-action-bar">
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 700;">Custom Quiz Studio</h3>
+                <p style="font-size: 0.78rem; color: var(--text-muted)">Rancang kuis dengan 5 tipe soal (Pilihan Ganda, True/False, Matching, Isian Singkat, dan Berbasis Gambar). Simpan draf atau terbitkan ke kelas tertentu.</p>
+              </div>
+              <button type="button" class="btn-theme-primary" id="btn-open-create-quiz">
+                <span>+ Buat Custom Quiz Baru</span>
+              </button>
+            </div>
+
+            <div class="custom-quizzes-catalog" id="teacher-custom-quizzes-list">
+              <!-- Dynamically populated with enhanced custom quiz cards -->
+            </div>
+          </div>
+
+          <!-- Tab 3: Student Monitoring & Detail Analytics -->
+          <div class="t-tab-pane hidden" id="tpane-analytics">
+            <div class="mgmt-action-bar">
+              <div>
+                <h3 style="font-size: 1.15rem; font-weight: 700;">Monitoring Hasil Belajar &amp; Kuis Siswa</h3>
+                <p style="font-size: 0.78rem; color: var(--text-muted)">Pantau performa individual siswa, riwayat pengumpulan kuis, dan tingkat penguasaan kosakata teknik.</p>
+              </div>
+              <div style="display: flex; gap: 0.75rem;">
+                <select id="select-filter-monitoring-class" class="theme-select-pill">
+                  <option value="all">Semua Kelas Binaan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>SISWA</th>
+                    <th>KELAS</th>
+                    <th>TOTAL XP</th>
+                    <th>KATA DIKUASAI</th>
+                    <th>KUIS SELESAI</th>
+                    <th>STATUS &amp; AKTIVITAS</th>
+                    <th>AKSI</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-monitoring-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Widgets Column (Duolingo Teacher Studio Widgets) -->
+        <aside class="duo-widgets-column">
+          
+          <!-- Quick Quiz Creator Card -->
+          <div class="duo-widget-card" id="card-teacher-quick-quiz" style="cursor: pointer;">
+            <div class="widget-header">
+              <span class="widget-title">EVALUASI SISWA</span>
+              <span class="widget-action">BUAT ➔</span>
+            </div>
+            <div class="widget-body">
+              <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <div style="font-size: 2.2rem;">📝</div>
+                <div>
+                  <h4 style="font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.2rem;">Buat Kuis Baru</h4>
+                  <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;">Rancang soal pilihan ganda, mencocokkan, atau gambar untuk siswa.</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="duo-btn-full green" id="btn-teacher-widget-quiz">Rancang Soal</button>
+          </div>
+
+          <!-- Classroom Quick Management Card -->
+          <div class="duo-widget-card" id="card-teacher-quick-class" style="cursor: pointer;">
+            <div class="widget-header">
+              <span class="widget-title">KELAS DIGITAL</span>
+              <span class="widget-action">KELOLA ➔</span>
+            </div>
+            <div class="widget-body">
+              <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <div style="font-size: 2.2rem;">🏛️</div>
+                <div>
+                  <h4 style="font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.2rem;">Kelas &amp; Kode Gabung</h4>
+                  <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;">Buat rombel baru dan bagikan kode unik kepada siswa Anda.</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="duo-btn-full blue" id="btn-teacher-widget-class">Tambah Kelas</button>
+          </div>
+
+          <!-- Teacher Quest Preview -->
+          <div class="duo-widget-card">
+            <div class="widget-header">
+              <span class="widget-title">MISI HARIAN SISWA</span>
+            </div>
+            <div class="widget-quest-list">
+              <div class="quest-row">
+                <span class="quest-icon">⚡</span>
+                <div class="quest-info">
+                  <span class="quest-text">Mode Pasangkan Kata</span>
+                  <div class="quest-progress"><div class="quest-bar" style="width: 100%; background: var(--duo-green);"></div></div>
+                </div>
+                <span class="quest-reward">Aktif</span>
+              </div>
+              <div class="quest-row">
+                <span class="quest-icon">🧩</span>
+                <div class="quest-info">
+                  <span class="quest-text">Mode Susun Huruf &amp; Tebak</span>
+                  <div class="quest-progress"><div class="quest-bar" style="width: 100%; background: var(--duo-blue);"></div></div>
+                </div>
+                <span class="quest-reward">Aktif</span>
+              </div>
+            </div>
+            <button type="button" class="duo-btn-full orange" id="btn-teacher-test-quest" style="margin-top: 1rem;">Uji Coba Misi Harian</button>
+          </div>
+
+        </aside>
+
+      </div>
+    </main>
+</div>
+
+
+  <!-- =========================================================================
+       MODAL: TEACHER ADD VOCABULARY
+       ========================================================================= -->
+  <div class="modal-backdrop hidden" id="add-vocab-modal">
+    <div class="setup-modal-dialog" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary)">Tambah Kosakata Baru</h3>
+          <span style="font-size: 0.72rem; color: var(--text-muted)">Materi akan otomatis disimpan ke database &amp; flashcard siswa</span>
+        </div>
+        <button type="button" class="btn-modal-close" id="btn-close-add-vocab">&times;</button>
+      </div>
+      <form id="form-add-vocab">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+          <div class="form-group">
+            <label for="vocab-input-word">KATA BAHASA INGGRIS</label>
+            <div class="input-wrap">
+              <input type="text" id="vocab-input-word" required placeholder="Contoh: Epiphany" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="vocab-input-pron">PELAFALAN (PHONETIC)</label>
+            <div class="input-wrap">
+              <input type="text" id="vocab-input-pron" placeholder="/ɪˈpɪf.ən.i/" />
+            </div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+          <div class="form-group">
+            <label for="vocab-input-pos">KELAS KATA (PART OF SPEECH)</label>
+            <div class="input-wrap">
+              <select id="vocab-input-pos">
+                <option value="noun">Noun (Kata Benda)</option>
+                <option value="verb">Verb (Kata Kerja)</option>
+                <option value="adjective">Adjective (Kata Sifat)</option>
+                <option value="adverb">Adverb (Kata Keterangan)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="vocab-input-diff">TINGKAT KESULITAN</label>
+            <div class="input-wrap">
+              <select id="vocab-input-diff">
+                <option value="Beginner">Beginner (Dasar)</option>
+                <option value="Intermediate" selected>Intermediate (Menengah)</option>
+                <option value="Advanced">Advanced (Mahir)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="vocab-input-meaning">ARTI BAHASA INDONESIA</label>
+          <div class="input-wrap">
+            <input type="text" id="vocab-input-meaning" required placeholder="Contoh: Pencerahan tiba-tiba yang mengubah pemahaman" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="vocab-input-example">CONTOH KALIMAT</label>
+          <div class="input-wrap">
+            <input type="text" id="vocab-input-example" required placeholder="Contoh: He had an epiphany while reviewing his notes." />
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top: 1.25rem;">
+          <button type="submit" class="btn-primary-action">
+            <span>Simpan ke Bank Kosakata</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: TEACHER CREATE / EDIT CLASSROOM
+       ========================================================================= -->
+  <div class="modal-backdrop hidden" id="create-class-modal">
+    <div class="setup-modal-dialog" style="max-width: 580px;">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary)" id="modal-class-heading">Buat Kelas Baru</h3>
+          <span style="font-size: 0.72rem; color: var(--text-muted)">Kode unik (join code) akan digenerate otomatis</span>
+        </div>
+        <button type="button" class="btn-modal-close" id="btn-close-create-class">&times;</button>
+      </div>
+      <form id="form-create-class">
+        <input type="hidden" id="class-edit-id" value="" />
+        <div class="form-group">
+          <label for="class-input-name">NAMA KELAS</label>
+          <div class="input-wrap">
+            <input type="text" id="class-input-name" required placeholder="Contoh: X TBSM 1 (Teknik Otomotif)" />
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+          <div class="form-group">
+            <label for="class-input-grade">TINGKAT KELAS</label>
+            <div class="input-wrap">
+              <select id="class-input-grade">
+                <option value="X (Kelas 10)" selected>X (Kelas 10 SMK)</option>
+                <option value="XI (Kelas 11)">XI (Kelas 11 SMK)</option>
+                <option value="XII (Kelas 12)">XII (Kelas 12 SMK)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="class-input-dept">JURUSAN / KONSENTRASI</label>
+            <div class="input-wrap">
+              <select id="class-input-dept">
+                <option value="Teknik Sepeda Motor" selected>Teknik Sepeda Motor (TBSM)</option>
+                <option value="Teknik Pemesinan">Teknik Pemesinan (TP)</option>
+                <option value="Teknik Otomotif Umum">Teknik Otomotif Umum</option>
+                <option value="Umum & Bahasa">Umum &amp; Bahasa</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="class-input-code">KODE GABUNG UNIK (JOIN CODE - 6 KARAKTER)</label>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <div class="input-wrap" style="flex: 1;">
+              <input type="text" id="class-input-code" placeholder="Klik 'Acak Kode' atau ketik sendiri (misal: TBSM92)" maxlength="8" style="text-transform: uppercase;" />
+            </div>
+            <button type="button" class="btn-theme-pill" id="btn-generate-class-code" style="white-space: nowrap; height: 100%; padding: 0.75rem 1rem;">
+              <span>🎲 Acak Kode</span>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="class-input-desc">DESKRIPSI KELAS</label>
+          <div class="input-wrap">
+            <input type="text" id="class-input-desc" placeholder="Contoh: Fokus penguasaan komponen mesin dan keselamatan kerja bengkel" />
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top: 1.25rem;">
+          <button type="submit" class="btn-theme-primary" style="width: 100%;">
+            <span id="btn-submit-class-txt">Simpan &amp; Terbitkan Kelas</span>
+            <span>→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CLASS MEMBERS MANAGEMENT (VIEW / REMOVE STUDENTS)
+       ========================================================================= -->
+  <div class="modal-backdrop hidden" id="class-members-modal">
+    <div class="setup-modal-dialog" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--coral-accent); font-weight: 700;" id="cm-class-code">KODE: TBSM10</span>
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary)" id="cm-class-name">Daftar Anggota Kelas</h3>
+        </div>
+        <button type="button" class="btn-modal-close" id="btn-close-class-members">&times;</button>
+      </div>
+
+      <div class="class-members-list-container">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>NAMA SISWA</th>
+                <th>EMAIL</th>
+                <th>TANGGAL BERGABUNG</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="cm-members-tbody">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+  <!-- =========================================================================
+       MODAL: STUDENT INDIVIDUAL PERFORMANCE DETAIL
+       ========================================================================= -->
+  <div class="modal-backdrop hidden" id="student-detail-modal">
+    <div class="setup-modal-dialog" style="max-width: 760px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.85rem;">
+          <img id="sd-avatar-img" src="" alt="Avatar" class="chip-avatar hidden" />
+          <div class="chip-avatar" id="sd-avatar-txt" style="background: var(--coral-accent)">SJ</div>
+          <div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary)" id="sd-name">Sarah Jenkins</h3>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted)" id="sd-email">sarah.jenkins@gmail.com</span>
+          </div>
+        </div>
+        <button type="button" class="btn-modal-close" id="btn-close-student-detail">&times;</button>
+      </div>
+
+      <div class="student-perf-summary-strip">
+        <div class="perf-metric-mini">
+          <span class="p-num" id="sd-level">Level 4</span>
+          <span class="p-lbl">LEVEL SAAT INI</span>
+        </div>
+        <div class="perf-metric-mini">
+          <span class="p-num coral" id="sd-xp">1,350 XP</span>
+          <span class="p-lbl">TOTAL SKOR XP</span>
+        </div>
+        <div class="perf-metric-mini">
+          <span class="p-num" id="sd-words">24 Kata</span>
+          <span class="p-lbl">KATA DIKUASAI</span>
+        </div>
+        <div class="perf-metric-mini">
+          <span class="p-num" id="sd-quizzes">3 Kuis</span>
+          <span class="p-lbl">KUIS SELESAI</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.25rem;">
+        <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.65rem;">Riwayat Pengumpulan Kuis Siswa</h4>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>JUDUL KUIS</th>
+                <th>WAKTU SUBMIT</th>
+                <th>NILAI</th>
+                <th>AKURASI</th>
+                <th>XP DIDAPAT</th>
+              </tr>
+            </thead>
+            <tbody id="sd-submissions-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+  <!-- =========================================================================
+       MODAL: FULL CUSTOM QUIZ BUILDER (5 QUESTION TYPES)
+       ========================================================================= -->
+  <div class="modal-backdrop hidden" id="custom-quiz-builder-modal">
+    <div class="setup-modal-dialog quiz-builder-dialog" style="max-width: 900px;">
+      <div class="modal-header">
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--coral-accent); font-weight: 700;">QUIZ STUDIO</span>
+          <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary)" id="qb-modal-title">Custom Quiz Builder</h3>
+          <span style="font-size: 0.75rem; color: var(--text-muted)">Rancang soal pilihan ganda, true/false, menjodohkan, isian singkat, dan berbasis gambar</span>
+        </div>
+        <button type="button" class="btn-modal-close" id="btn-close-quiz-builder">&times;</button>
+      </div>
+
+      <form id="form-custom-quiz-builder" class="quiz-builder-form">
+        <input type="hidden" id="qb-edit-quiz-id" value="" />
+
+        <div class="modal-scroll-body">
+          <!-- Quiz Meta Section -->
+          <div class="qb-section-card">
+            <div class="form-group">
+              <label for="qb-title">JUDUL KUIS</label>
+              <div class="input-wrap">
+                <input type="text" id="qb-title" required placeholder="Contoh: Mechanical Tools & Engine Diagnostics Mastery" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="qb-desc">DESKRIPSI / PETUNJUK PENGERJAAN</label>
+              <div class="input-wrap">
+                <textarea id="qb-desc" rows="2" placeholder="Jelaskan cakupan materi dan instruksi untuk siswa..."></textarea>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.85rem;">
+              <div class="form-group">
+                <label for="qb-target-class">TARGET KELAS</label>
+                <div class="input-wrap">
+                  <select id="qb-target-class">
+                    <option value="all">Semua Kelas Terdaftar</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="qb-time-limit">DURASI PENGERJAAN</label>
+                <div class="input-wrap">
+                  <select id="qb-time-limit" class="theme-select-pill" style="width: 100%; border-radius: var(--radius-input); padding: 0.65rem 0.85rem;">
+                    <option value="5">5 Menit (Kilat)</option>
+                    <option value="10" selected>10 Menit (Standar)</option>
+                    <option value="15">15 Menit</option>
+                    <option value="20">20 Menit</option>
+                    <option value="30">30 Menit</option>
+                    <option value="45">45 Menit</option>
+                    <option value="60">60 Menit (1 Jam)</option>
+                    <option value="90">90 Menit</option>
+                    <option value="120">120 Menit (2 Jam)</option>
+                    <option value="0">Tak Terhingga (Tanpa Batas Waktu) ♾️</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="qb-deadline">BATAS AKHIR (DEADLINE)</label>
+                <div class="input-wrap">
+                  <input type="date" id="qb-deadline" value="2026-11-30" />
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1.5rem; margin-top: 0.5rem;">
+              <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; cursor: pointer;">
+                <input type="checkbox" id="qb-allow-review" checked />
+                <span>Izinkan siswa melihat review jawaban &amp; kunci setelah submit</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Questions Dynamic Builder Section -->
+          <div class="qb-questions-header">
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+              <h4 style="font-size: 1.1rem; font-weight: 800; color: var(--text-primary)">Daftar Soal Kuis</h4>
+              <span class="badge-part-speech" id="qb-questions-count">1 Soal</span>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn-theme-pill" id="btn-add-q-mc">+ Pilihan Ganda</button>
+              <button type="button" class="btn-theme-pill" id="btn-add-q-tf">+ True / False</button>
+              <button type="button" class="btn-theme-pill" id="btn-add-q-matching">+ Menjodohkan</button>
+              <button type="button" class="btn-theme-pill" id="btn-add-q-fill">+ Isian Singkat</button>
+              <button type="button" class="btn-theme-pill" id="btn-add-q-pic">+ Gambar</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Questions List -->
+          <div class="qb-questions-container" id="qb-questions-list">
+            <!-- Question cards dynamically added here -->
+          </div>
+        </div>
+
+        <!-- Builder Form Actions -->
+        <div class="qb-actions-bar">
+          <button type="button" class="btn-secondary-action" id="btn-save-quiz-draft">
+            <span>💾 Simpan sebagai Draf</span>
+          </button>
+          <button type="submit" class="btn-theme-primary">
+            <span>🚀 Publikasikan Kuis ke Kelas</span>
+            <span>→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Daily Streak & Login Reward Claim -->
+  <div class="modal-backdrop hidden" id="modal-daily-streak" style="z-index: 10000;">
+    <div class="modal-card streak-claim-card" style="max-width: 440px; text-align: center; border-radius: var(--md-shape-xl); padding: 2.2rem 1.8rem; background: var(--md-sys-color-surface-container-lowest); border: 1.5px solid var(--md-sys-color-orange-container); box-shadow: var(--md-elevation-3);">
+      <div class="streak-flame-wrapper" style="position: relative; width: 100px; height: 100px; margin: 0 auto 1.2rem; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, var(--md-sys-color-orange-container) 0%, rgba(255,255,255,0) 70%);">
+        <span id="streak-modal-fire" style="font-size: 4rem; display: inline-block; animation: fireBounce 1.2s infinite alternate ease-in-out;">🔥</span>
+      </div>
+
+      <h3 style="font-family: var(--font-display); font-size: 1.65rem; font-weight: 900; color: var(--md-sys-color-on-surface); margin-bottom: 0.35rem; letter-spacing: -0.02em;" id="streak-modal-title">Streak Menyala!</h3>
+      <p style="font-size: 0.92rem; color: var(--md-sys-color-on-surface-variant); margin-bottom: 1.5rem; line-height: 1.5;" id="streak-modal-desc">
+        Kamu telah login hari ini. Pertahankan api belajarmu setiap hari agar tidak padam!
+      </p>
+
+      <div class="streak-days-counter" style="background: var(--md-sys-color-surface-container-low); border: 1.5px solid var(--md-sys-color-orange-container); border-radius: var(--md-shape-lg); padding: 1.1rem; margin-bottom: 1.5rem;">
+        <div style="font-family: var(--font-display); font-size: 0.8rem; font-weight: 800; color: var(--md-sys-color-orange); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Rangkaian Harian (Daily Streak)</div>
+        <div style="font-size: 2.5rem; font-weight: 900; color: var(--md-sys-color-orange); font-family: var(--font-display); line-height: 1;" id="streak-modal-count">1 HARI</div>
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--md-sys-color-green); margin-top: 0.4rem;" id="streak-modal-reward">🎁 +20 Bonus XP Harian Diklaim!</div>
+      </div>
+
+      <button type="button" class="duo-btn-full" id="btn-claim-streak" style="font-size: 1rem; padding: 0.9rem 1.5rem; border-radius: var(--md-shape-full); width: 100%; font-weight: 800; background: var(--md-sys-color-orange); color: #ffffff; cursor: pointer; box-shadow: var(--md-elevation-1);">
+        Lanjut Belajar! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Shelf -->
+  <div class="toast-container" id="toast-shelf"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

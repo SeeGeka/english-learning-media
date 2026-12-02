@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_torque_wrench" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_torque_wrench" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_torque_wrench)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#2563EB" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_torque_wrench)">
+    
+      <ellipse cx="200" cy="245" rx="75" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Handle and Shaft -->
+      <rect x="110" y="170" width="170" height="16" rx="4" transform="rotate(-25 195 178)" fill="#94A3B8" stroke="#1E293B" stroke-width="4"/>
+      <!-- Ratchet Head -->
+      <circle cx="120" cy="208" r="20" fill="#475569" stroke="#1E293B" stroke-width="4"/>
+      <rect x="114" y="218" width="12" height="12" rx="2" fill="#1E293B"/>
+      <!-- Micrometer Scale Grip Handle -->
+      <rect x="220" y="125" width="60" height="24" rx="6" transform="rotate(-25 250 137)" fill="#2563EB" stroke="#1E293B" stroke-width="3.5"/>
+      <line x1="235" y1="130" x2="235" y2="148" transform="rotate(-25 235 139)" stroke="#FFFFFF" stroke-width="2"/>
+      <line x1="245" y1="126" x2="245" y2="144" transform="rotate(-25 245 135)" stroke="#FFFFFF" stroke-width="2"/>
+    
+  </g>
+</svg>

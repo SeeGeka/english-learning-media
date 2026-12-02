@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_lathe_machine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_lathe_machine" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_lathe_machine)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#0EA5E9" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_lathe_machine)">
+    
+      <ellipse cx="200" cy="245" rx="85" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Bed and Legs -->
+      <rect x="90" y="180" width="220" height="25" rx="4" fill="#475569" stroke="#1E293B" stroke-width="4"/>
+      <rect x="105" y="205" width="25" height="35" rx="4" fill="#334155" stroke="#1E293B" stroke-width="3.5"/>
+      <rect x="270" y="205" width="25" height="35" rx="4" fill="#334155" stroke="#1E293B" stroke-width="3.5"/>
+      <!-- Headstock Left -->
+      <rect x="90" y="115" width="60" height="65" rx="6" fill="#0EA5E9" stroke="#1E293B" stroke-width="4"/>
+      <!-- Chuck & Workpiece -->
+      <circle cx="160" cy="150" r="18" fill="#CBD5E1" stroke="#1E293B" stroke-width="3.5"/>
+      <rect x="175" y="144" width="70" height="12" rx="2" fill="#FCD34D" stroke="#1E293B" stroke-width="3"/>
+      <!-- Tool Post Carriage -->
+      <rect x="200" y="135" width="30" height="45" rx="4" fill="#E2E8F0" stroke="#1E293B" stroke-width="3.5"/>
+      <!-- Tailstock Right -->
+      <rect x="260" y="130" width="45" height="50" rx="6" fill="#0EA5E9" stroke="#1E293B" stroke-width="4"/>
+    
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_carburetor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_carburetor" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_carburetor)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#F59E0B" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_carburetor)">
+    
+      <!-- Shadow -->
+      <ellipse cx="200" cy="245" rx="75" ry="14" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Main Carburetor Body -->
+      <rect x="155" y="100" width="90" height="95" rx="16" fill="#94A3B8" stroke="#1E293B" stroke-width="4"/>
+      <!-- Intake Throat Tube -->
+      <rect x="120" y="125" width="45" height="45" rx="8" fill="#64748B" stroke="#1E293B" stroke-width="4"/>
+      <rect x="235" y="125" width="45" height="45" rx="8" fill="#64748B" stroke="#1E293B" stroke-width="4"/>
+      <!-- Top Cap & Cable Guide -->
+      <path d="M175,100 L225,100 L220,70 L180,70 Z" fill="#64748B" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="194" y="50" width="12" height="20" rx="3" fill="#CBD5E1" stroke="#1E293B" stroke-width="3"/>
+      <!-- Float Bowl Chamber Bottom -->
+      <path d="M165,195 L235,195 C235,225 165,225 165,195 Z" fill="#475569" stroke="#1E293B" stroke-width="4"/>
+      <!-- Air Adjustment Screw -->
+      <circle cx="178" cy="155" r="9" fill="#F59E0B" stroke="#1E293B" stroke-width="3"/>
+      <line x1="173" y1="155" x2="183" y2="155" stroke="#1E293B" stroke-width="2.5"/>
+      <!-- Air Flow Swirls -->
+      <path d="M100,140 Q115,130 130,145" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M95,155 Q115,150 128,160" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+    
+  </g>
+</svg>

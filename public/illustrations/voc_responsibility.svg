@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_responsibility" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_responsibility" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_responsibility)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#0D9488" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_responsibility)">
+    
+      <ellipse cx="200" cy="245" rx="70" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Shield of Trust & Protection -->
+      <path d="M200,85 L255,105 C255,160 215,200 200,215 C185,200 145,160 145,105 Z" fill="#0D9488" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Inner Shield Accent -->
+      <path d="M200,98 L242,114 C242,155 212,188 200,200 C188,188 158,155 158,114 Z" fill="#14B8A6"/>
+      <!-- Checkmark -->
+      <polyline points="182,148 195,162 222,130" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    
+  </g>
+</svg>

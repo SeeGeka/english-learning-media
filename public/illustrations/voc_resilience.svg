@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad_voc_resilience" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <filter id="soft_shadow_voc_resilience" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="300" rx="20" fill="url(#grad_voc_resilience)"/>
+
+  <!-- Subtle Ambient Grid Dots -->
+  <g fill="#D97706" opacity="0.12">
+    <circle cx="40" cy="40" r="2.5"/>
+    <circle cx="70" cy="40" r="2.5"/>
+    <circle cx="40" cy="70" r="2.5"/>
+    <circle cx="360" cy="40" r="2.5"/>
+    <circle cx="330" cy="40" r="2.5"/>
+    <circle cx="360" cy="70" r="2.5"/>
+  </g>
+
+  <!-- Main Illustration Content -->
+  <g filter="url(#soft_shadow_voc_resilience)">
+    
+      <ellipse cx="200" cy="245" rx="70" ry="12" fill="#CBD5E1" opacity="0.6"/>
+      <!-- Heavy Anvil on Ground -->
+      <path d="M140,210 L260,210 L250,185 L225,180 L225,160 L245,150 L140,150 L140,180 Z" fill="#475569" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Sprouting Green Leaf Growing Through Anvil -->
+      <path d="M200,150 Q200,105 185,90 Q215,95 200,150 Z" fill="#22C55E" stroke="#1E293B" stroke-width="3"/>
+      <path d="M200,130 Q225,115 220,95 Q195,110 200,130 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/>
+      <!-- Radiating Sparkles -->
+      <polygon points="160,85 165,95 175,100 165,105 160,115 155,105 145,100 155,95" fill="#F59E0B"/>
+      <polygon points="235,75 238,82 245,85 238,88 235,95 232,88 225,85 232,82" fill="#F59E0B"/>
+    
+  </g>
+</svg>
